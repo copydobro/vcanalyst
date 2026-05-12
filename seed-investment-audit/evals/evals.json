@@ -1,0 +1,64 @@
+{
+  "skill_name": "seed-investment-audit",
+  "evals": [
+    {
+      "id": 1,
+      "name": "fnkey-audit",
+      "prompt": "Проведи аудит стартапа FnKey по 10-осевой матрице. Вот данные: Проект вышел на Product Hunt, занял #15 дня (107 апвоутов). На следующий день — тишина. Трафик приходил и уходил. Нулевой рост установок. README использовался как лендинг, но содержал 11 шагов установки. 90% трафика пришло из одного заёмного канала. Три главных преимущества продукта (бесплатный + open-source + real-time стриминг) нигде не упоминались вместе.",
+      "expected_output": "Отчет по форме с оценкой 10 осей. Ожидаются низкие оценки по Business Model и Defensibility, и высокая по Solution (но с оговоркой про онбординг).",
+      "files": [],
+      "assertions": [
+        {
+          "name": "has_all_10_axes",
+          "description": "Отчет содержит все 10 категорий анализа (Problem, Solution, Market, Business Model, Round, Defensibility, Competition, Exit, Risks, Team)."
+        },
+        {
+          "name": "has_traffic_light_status",
+          "description": "Каждая категория имеет статус RED, YELLOW или GREEN."
+        },
+        {
+          "name": "has_key_questions",
+          "description": "Для каждой категории сформулирован ключевой вопрос к фаундерам."
+        },
+        {
+          "name": "has_executive_summary",
+          "description": "Есть краткий вердикт (идем в сделку / наблюдаем / отказываем)."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "dozr-audit",
+      "prompt": "Проведи аудит стартапа Dozr (маркетплейс аренды строительной техники). Они соединяют подрядчиков и арендодателей. Не владеют техникой. Попали под внешнее управление в 2025 году из-за финансовых проблем. Рынок огромный, но сложная логистика и высокая стоимость привлечения клиентов.",
+      "expected_output": "Отчет с фокусом на риски маркетплейсов и юнит-экономику.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "has_all_10_axes",
+          "description": "Отчет содержит все 10 категорий."
+        },
+        {
+          "name": "identifies_marketplace_risks",
+          "description": "В разделе Risks или Business Model упомянуты риски ликвидности и юнит-экономики."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "puzzlebot-audit",
+      "prompt": "Мы пилим SaaS для Telegram-автоматизации (PuzzleBot). Выручка растет, но Churn 15% в месяц. Сделай аудит рисков по фреймворку Дениса.",
+      "expected_output": "Отчет с фокусом на Churn и платформенные риски.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "has_all_10_axes",
+          "description": "Отчет содержит все 10 категорий."
+        },
+        {
+          "name": "highlights_churn_problem",
+          "description": "В отчете четко указано, что Churn 15% — это критический риск для бизнес-модели."
+        }
+      ]
+    }
+  ]
+}
